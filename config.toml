@@ -1,0 +1,11 @@
+version = 1
+
+[project]
+name = "security"
+targets = ["claude", "cursor", "codex"]
+
+[mcp.servers.semgrep]
+enabled = false
+command = "semgrep"
+args = ["mcp"]
+targets = ["claude", "cursor"]

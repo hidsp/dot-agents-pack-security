@@ -1,0 +1,5 @@
+[mcp.servers.semgrep]
+enabled = false
+command = "semgrep"
+args = ["mcp"]
+targets = ["claude", "cursor"]

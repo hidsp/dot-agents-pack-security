@@ -1,0 +1,26 @@
+{
+  "name": "dot-agents-pack-security",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "prepare:fixture": "node scripts/fixture.mjs",
+    "test": "vitest run",
+    "lint": "biome lint tests scripts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/node": "^22",
+    "dot-agents-cli": "^1.1.0",
+    "dot-agents-mcp": "^0.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
