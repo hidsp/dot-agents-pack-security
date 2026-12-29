@@ -86,6 +86,7 @@ it("installs from a simulated GitHub origin and verifies the consumer via CLI an
 		for (const folder of Object.values(SKILL_DIRS)) {
 			expect(read(join(dir, folder, "vendor-security-audit.md"))).toContain("coverage gaps");
 		}
+		expect(read(join(dir, ".cursor/rules/skill-vendor-security-audit.mdc"))).toContain("coverage gaps");
 		for (const file of [".mcp.json", ".cursor/mcp.json", ...Object.values(EXTRA_MCP)])
 			expect(read(join(dir, file))).not.toContain("semgrep");
 		const check = (command: string) =>
@@ -108,7 +109,7 @@ it("installs from a simulated GitHub origin and verifies the consumer via CLI an
 			name: "agents_doctor",
 			arguments: {},
 		});
-		expect(report.structuredContent).toMatchObject({ healthy: true, checked: { files: 21 } });
+		expect(report.structuredContent).toMatchObject({ healthy: true, checked: { files: 22 } });
 		writeFileSync(join(dir, "CLAUDE.md"), "drift");
 		expect(() => check("diff")).toThrow();
 	} finally {

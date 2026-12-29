@@ -19,7 +19,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run prepare:fixture
-      - uses: hidsp/dot-agents@v1.3.0
+      - uses: hidsp/dot-agents@v1.4.0
         with:
           working-directory: .verify
           command: doctor
