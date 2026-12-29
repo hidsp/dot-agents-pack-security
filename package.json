@@ -1,6 +1,6 @@
 {
   "name": "dot-agents-pack-security",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -18,8 +18,8 @@
     "@biomejs/biome": "^2.6.12",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@types/node": "^22",
-    "dot-agents-cli": "^1.4.0",
-    "dot-agents-mcp": "^0.2.0",
+    "dot-agents-cli": "^1.4.2",
+    "dot-agents-mcp": "^0.2.2",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
   }
