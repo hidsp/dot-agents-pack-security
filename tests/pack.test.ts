@@ -11,6 +11,10 @@ import { join, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import {
+	EXTRA_MCP,
+	RULE_PATHS,
+	SKILL_DIRS,
+	TARGETS,
 	parseConfig,
 	resolveContext,
 	runInstall,
@@ -24,7 +28,9 @@ const read = (path: string) => readFileSync(path, "utf8");
 it("validates the manifest and exports the reviewed disabled template", () => {
 	const raw = read("config.toml");
 	expect(raw).toContain(read("mcp/semgrep-template.toml"));
-	const servers = validateConfig(parseConfig(raw)).mcp.servers;
+	const config = validateConfig(parseConfig(raw));
+	expect(config.project.targets).toEqual(TARGETS);
+	const servers = config.mcp.servers;
 	expect(Object.keys(servers)).toEqual(["semgrep"]);
 	expect(servers.semgrep).toMatchObject({
 		enabled: false,
@@ -62,7 +68,7 @@ it("installs from a simulated GitHub origin and verifies the consumer via CLI an
 		const config = join(dir, ".agents/config.toml");
 		writeFileSync(
 			config,
-			'version = 1\n[project]\nname = "consumer"\ntargets = ["claude","cursor","codex"]\n',
+			`version = 1\n[project]\nname = "consumer"\ntargets = ${JSON.stringify(TARGETS)}\n`,
 		);
 		await runInstall(context, "github:hidsp/dot-agents-pack-security");
 		await runUpdate(context, { frozen: true });
@@ -71,15 +77,16 @@ it("installs from a simulated GitHub origin and verifies the consumer via CLI an
 			"CLAUDE.md",
 			"AGENTS.md",
 			".cursor/rules/dot-agents.mdc",
+			...Object.values(RULE_PATHS),
 		]) {
 			const text = read(join(dir, file));
 			expect(text).toContain("Protect credentials");
 			expect(text).toContain("Enforce trust boundaries");
 		}
-		expect(
-			read(join(dir, ".claude/commands/vendor-security-audit.md")),
-		).toContain("coverage gaps");
-		for (const file of [".mcp.json", ".cursor/mcp.json"])
+		for (const folder of Object.values(SKILL_DIRS)) {
+			expect(read(join(dir, folder, "vendor-security-audit.md"))).toContain("coverage gaps");
+		}
+		for (const file of [".mcp.json", ".cursor/mcp.json", ...Object.values(EXTRA_MCP)])
 			expect(read(join(dir, file))).not.toContain("semgrep");
 		const check = (command: string) =>
 			execFileSync(
@@ -101,7 +108,7 @@ it("installs from a simulated GitHub origin and verifies the consumer via CLI an
 			name: "agents_doctor",
 			arguments: {},
 		});
-		expect(report.structuredContent).toMatchObject({ healthy: true });
+		expect(report.structuredContent).toMatchObject({ healthy: true, checked: { files: 21 } });
 		writeFileSync(join(dir, "CLAUDE.md"), "drift");
 		expect(() => check("diff")).toThrow();
 	} finally {

@@ -2,7 +2,7 @@ version = 1
 
 [project]
 name = "security"
-targets = ["claude", "cursor", "codex"]
+targets = ["claude", "codex", "cursor", "windsurf", "cline", "copilot", "antigravity", "aider", "roo", "continue", "zed", "amazonq"]
 
 [mcp.servers.semgrep]
 enabled = false
