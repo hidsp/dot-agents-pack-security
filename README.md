@@ -6,7 +6,24 @@
 
 Use your coding agent to review a pull request for gaps in [authorization and CI permissions](rules/security-hardening.md) or [secret handling](rules/no-secret-leaks.md). The [audit skill](skills/security-audit.md) asks the agent to cite the affected lines, explain the impact and propose a regression test.
 
-![The vendor-security-audit skill checks tenant isolation, logs and CI permissions, then asks for findings by file and line.](assets/demo.gif)
+![Install the security pack, locate its rules and Claude Code audit command, then check for drift.](assets/terminal.gif)
+
+<details>
+<summary>Install the pack and check the audit command · Copy commands</summary>
+
+Start in an empty project with the [dot-agents CLI](https://github.com/hidsp/dot-agents#quickstart) installed. Review the [rules](rules) and [audit skill](skills/security-audit.md) before installation. The team preset enables skills.
+
+```sh
+dot-agents init --preset team --target claude
+dot-agents install github:hidsp/dot-agents-pack-security
+ls -1 .agents/rules
+ls .claude/commands/vendor-security-audit.md
+dot-agents diff
+```
+
+In Claude Code, run `/vendor-security-audit` to review your changes. The final diff checks whether the generated files are up to date.
+
+</details>
 
 The pack adds review instructions to [dot-agents](https://github.com/hidsp/dot-agents). Installation leaves the optional Semgrep server disabled.
 
