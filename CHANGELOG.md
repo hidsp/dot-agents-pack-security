@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-29
+
+- Update pinned release archives to CLI 1.4.0 and MCP 0.2.0, with verified SHA-512 digests.
+- Verify against the 1.4.0 Action and document Cursor skill generation.
+
 ## Unreleased - CLI 1.3.0 compatibility
 
 - Exercise installation, frozen updates and drift detection across all 12 targets. Verify skill outputs for Claude Code, Google Antigravity and Roo Code. Keep the Semgrep template disabled by default.

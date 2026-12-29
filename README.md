@@ -11,7 +11,7 @@ Add security review instructions to a project managed by [dot-agents](https://gi
 
 ## Install
 
-Review the rules first. In a clean, initialized project with [dot-agents 1.3.0](https://github.com/hidsp/dot-agents#quickstart), run
+Review the rules first. In a clean, initialized project with [dot-agents 1.4.0](https://github.com/hidsp/dot-agents#quickstart), run
 
 ```sh
 dot-agents install github:hidsp/dot-agents-pack-security
@@ -30,7 +30,7 @@ Use `/vendor-security-audit` in Claude Code with skills enabled. Roo Code and Go
 
 ## Verify changes
 
-Use Node.js 24 and run `npm ci` followed by `npm run check`. The [pinned MCP server](vendor/README.md) lets the tests check the installed project through a read-only MCP session. CLI 1.3.0 exposes schema validation through parseConfig and validateConfig in its SDK. Vitest simulates GitHub responses using local files, runs the actual installer and frozen update, checks doctor and diff, then confirms drift fails. CI also compiles a disposable consumer in .verify for the upstream Action. Keep the pack at the root since a committed .agents directory would take precedence.
+Use Node.js 24 and run `npm ci` followed by `npm run check`. The [pinned MCP server](vendor/README.md) lets the tests check the installed project through a read-only MCP session. CLI 1.4.0 exposes schema validation through parseConfig and validateConfig in its SDK. Vitest simulates GitHub responses using local files, runs the actual installer and frozen update, checks doctor and diff, then confirms drift fails. CI also compiles a disposable consumer in .verify for the upstream Action. Keep the pack at the root since a committed .agents directory would take precedence.
 
 ## dot-agents Ecosystem
 
@@ -41,7 +41,7 @@ Use Node.js 24 and run `npm ci` followed by `npm run check`. The [pinned MCP ser
 | [dot-agents-starter-fullstack](https://github.com/hidsp/dot-agents-starter-fullstack) | Next.js and TypeScript starter with project rules and CI checks |
 | [dot-agents-pack-security](https://github.com/hidsp/dot-agents-pack-security) | Installable security rules, audit skill and disabled scanner template |
 
-**CLI 1.3.0** supports 12 agents. The companion server is **dot-agents-mcp 0.1.0**.
+**CLI 1.4.0** supports 12 agents. The companion server is **dot-agents-mcp 0.2.0**.
 
 | Agent | Target | Rule file |
 | --- | --- | --- |
