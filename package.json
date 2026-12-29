@@ -1,6 +1,7 @@
 {
   "name": "dot-agents-pack-security",
   "version": "0.1.2",
+  "description": "Security review rules and an audit skill for dot-agents. Check authorization, secret handling and CI permissions, with an optional Semgrep MCP template.",
   "private": true,
   "license": "MIT",
   "type": "module",

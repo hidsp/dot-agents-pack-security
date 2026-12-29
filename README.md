@@ -1,13 +1,14 @@
 # Security pack for dot-agents
 
 [![CLI on npm](https://img.shields.io/npm/v/dot-agents-cli?label=CLI)](https://www.npmjs.com/package/dot-agents-cli)
-[![MCP on npm](https://img.shields.io/npm/v/dot-agents-mcp?label=MCP)](https://www.npmjs.com/package/dot-agents-mcp)
 [![CI](https://img.shields.io/github/actions/workflow/status/hidsp/dot-agents-pack-security/ci.yml?branch=main&label=CI)](https://github.com/hidsp/dot-agents-pack-security/actions/workflows/ci.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-2864b0)](LICENSE)
-[![CLI in HOL Registry](https://img.shields.io/badge/HOL_Registry-CLI-1a7f64)](https://hol.org/registry/plugins)
-[![MCP on Glama](https://img.shields.io/badge/Glama-MCP-6750a4)](https://glama.ai/mcp/servers/@hidsp/dot-agents-mcp)
 
-Add security review instructions to a project managed by [dot-agents](https://github.com/hidsp/dot-agents). The pack covers authorization, input validation, CI permissions, credential handling and evidence-based review. It does not run a scanner during installation.
+Use your coding agent to review a pull request for gaps in [authorization and CI permissions](rules/security-hardening.md) or [secret handling](rules/no-secret-leaks.md). The [audit skill](skills/security-audit.md) asks the agent to cite the affected lines, explain the impact and propose a regression test.
+
+![The vendor-security-audit skill checks tenant isolation, logs and CI permissions, then asks for findings by file and line.](assets/demo.gif)
+
+The pack adds review instructions to [dot-agents](https://github.com/hidsp/dot-agents). Installation leaves the optional Semgrep server disabled.
 
 ## Install
 
@@ -33,6 +34,10 @@ Use `/vendor-security-audit` in Claude Code with skills enabled. Cursor, Roo Cod
 Use Node.js 24 and run `npm ci` followed by `npm run check`. The [pinned MCP server](vendor/README.md) lets the tests check the installed project through a read-only MCP session. CLI 1.4.2 exposes schema validation through parseConfig and validateConfig in its SDK. Vitest simulates GitHub responses using local files, runs the actual installer and frozen update, checks doctor and diff, then confirms drift fails. CI also compiles a disposable consumer in .verify for the upstream Action. Keep the pack at the root since a committed .agents directory would take precedence.
 
 ## dot-agents Ecosystem
+
+[![MCP on npm](https://img.shields.io/npm/v/dot-agents-mcp?label=MCP)](https://www.npmjs.com/package/dot-agents-mcp)
+[![CLI in HOL Registry](https://img.shields.io/badge/HOL_Registry-CLI-1a7f64)](https://hol.org/registry/plugins)
+[![MCP on Glama](https://img.shields.io/badge/Glama-MCP-6750a4)](https://glama.ai/mcp/servers/@hidsp/dot-agents-mcp)
 
 | Project | Role |
 | --- | --- |
